@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), ui-serif, Georgia, serif;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+}
+
+:root {
+  color-scheme: light;
+
+  /* warm ivory paper */
+  --background: oklch(0.978 0.014 84);
+  --foreground: oklch(0.24 0.035 24);
+
+  --card: oklch(0.993 0.008 88);
+  --card-foreground: oklch(0.24 0.035 24);
+  --popover: oklch(0.993 0.008 88);
+  --popover-foreground: oklch(0.24 0.035 24);
+
+  /* deep maroon velvet */
+  --primary: oklch(0.34 0.11 15);
+  --primary-foreground: oklch(0.975 0.016 86);
+
+  --secondary: oklch(0.945 0.022 84);
+  --secondary-foreground: oklch(0.34 0.11 15);
+
+  --muted: oklch(0.948 0.019 84);
+  --muted-foreground: oklch(0.5 0.032 42);
+
+  /* burnished gold */
+  --accent: oklch(0.72 0.116 76);
+  --accent-foreground: oklch(0.24 0.035 24);
+
+  --destructive: oklch(0.55 0.2 26);
+
+  --border: oklch(0.885 0.026 80);
+  --input: oklch(0.885 0.026 80);
+  --ring: oklch(0.72 0.116 76);
+
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+}
+
+@utility gold-rule {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    var(--accent) 15%,
+    var(--accent) 85%,
+    transparent
+  );
+}
+
+@utility tracking-widest-caps {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
